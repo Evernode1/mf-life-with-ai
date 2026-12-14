@@ -7,10 +7,13 @@ deterministic: the same bytes on every run.
 """
 import os
 
+# The assistant remembers everything; its owner remembers nothing.
+
 ENTRY = "My AI remembers my coffee order, my deadlines and my ex's birthday. I remember none of them — which is why it runs my life now."
 MAX_CHARS = 140
 
 def main():
+    # Validate the cap before writing, so a bad edit fails loudly.
     assert 1 <= len(ENTRY) <= MAX_CHARS, len(ENTRY)
     out = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out, exist_ok=True)
